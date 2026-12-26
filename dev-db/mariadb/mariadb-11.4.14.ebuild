@@ -22,7 +22,7 @@ S="${WORKDIR}/mysql"
 
 LICENSE="GPL-2 LGPL-2.1+"
 SLOT="$(ver_cut 1-2)/${SUBSLOT:-0}"
-KEYWORDS="~alpha amd64 ~arm arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~s390 ~x86"
+KEYWORDS="~alpha amd64 ~arm arm64 ~hppa ~loong ~ppc ppc64 ~riscv ~s390 ~x86"
 IUSE="aws-km +backup bindist columnstore cracklib debug extraengine galera innodb-lz4
 	innodb-lzo innodb-snappy jdbc jemalloc kerberos latin1 mroonga
 	numa odbc oqgraph pam +perl profiling rocksdb selinux +server sphinx
@@ -652,7 +652,7 @@ src_test() {
 		--vardir="${VARDIR}" --tmpdir="${T}/tmp-tests" \
 		--defaults-file="${T}/my.cnf" \
 		--skip-test=tokudb --skip-test-list="${T}/disabled.def" \
-		--max-test-fail=0 \
+		--max-test-fail=0 --max-save-core=1 --max-save-datadir=1 \
 		--retry=3 --retry-failure=2
 	retstatus_tests=$?
 	if [[ ${retstatus_tests} -ne 0 ]]; then
