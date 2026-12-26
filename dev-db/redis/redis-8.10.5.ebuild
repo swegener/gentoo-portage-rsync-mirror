@@ -20,7 +20,7 @@ SRC_URI="
 
 LICENSE="|| ( AGPL-3 RSAL-2 SSPL-1 ) Boost-1.0 MIT"
 SLOT="0/$(ver_cut 1-2)"
-KEYWORDS="amd64 ~arm arm64 ~hppa ~loong ppc ppc64 ~riscv ~s390 ~sparc x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE="jemalloc selinux ssl systemd tcmalloc test zstd"
 RESTRICT="!test? ( test )"
 
@@ -45,7 +45,6 @@ BDEPEND="
 	virtual/pkgconfig
 	test? (
 		dev-lang/tcl:0=
-		ssl? ( <dev-tcltk/tls-2 )
 	)
 "
 
@@ -181,10 +180,11 @@ src_test() {
 		)
 	fi
 
-	if use ssl; then
-		edo ./utils/gen-test-certs.sh
-		runtestargs+=( --tls )
-	fi
+	# Dropped for now as needs old dev-tcltk/tls
+	#if use ssl; then
+	#	edo ./utils/gen-test-certs.sh
+	#	runtestargs+=( --tls )
+	#fi
 
 	edo ./runtest "${runtestargs[@]}"
 }
